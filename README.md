@@ -1,7 +1,5 @@
 # Melody-to-Chord Prediction with a Causal LSTM
 
-[![Checks](https://github.com/Ha0-Shen/melody-to-chord-lstm/actions/workflows/checks.yml/badge.svg)](https://github.com/Ha0-Shen/melody-to-chord-lstm/actions/workflows/checks.yml)
-
 This was my MSc dissertation project in Data Science and Artificial Intelligence at the University of Liverpool (2026). I explored whether a model could predict the current chord from a symbolic melody without using notes from the future.
 
 **In short**
@@ -104,11 +102,11 @@ The notebooks calculate slot accuracy, Top-3 accuracy, macro and weighted F1, ch
 1. changing later inputs must not change earlier outputs;
 2. chunked inference with carried state should match full-sequence inference.
 
-Notebook outputs and trained checkpoints are not included in the repository; the figures above are summarised in [results/README.md](results/README.md). The notebooks save the metrics and figures when run, and [`scripts/collect_results.py`](scripts/collect_results.py) can combine completed runs into a comparison table.
+Notebook outputs and trained checkpoints are not included in the repository; the figures above are summarised in [results/README.md](results/README.md). The notebooks save the metrics and figures when run.
 
 ## Running the project
 
-The notebooks were written for Python 3.12 and Google Colab. For a local environment:
+The notebooks were written for Python 3.12 and Google Colab (NVIDIA T4 GPU). To run them in a local environment:
 
 ```bash
 python -m venv .venv
@@ -118,8 +116,6 @@ Activate the environment with `.venv\Scripts\Activate.ps1` in Windows PowerShell
 
 ```bash
 python -m pip install -r requirements.txt -r requirements-dev.txt
-python scripts/verify_repository.py
-python -m unittest discover -s tests -v
 python -m jupyterlab
 ```
 

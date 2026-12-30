@@ -2,9 +2,9 @@
 
 ## What is provided
 
-The repository contains three notebooks, dependency specifications, synthetic checks and supporting documentation. The notebook metadata identifies Python 3.12, and the project was developed in Google Colab with an NVIDIA Tesla T4. A complete environment lock, the original ChoCo commit, trained checkpoints and saved notebook outputs are not included.
+The repository contains three notebooks, dependency specifications and supporting documentation. The notebook metadata identifies Python 3.12, and the project was developed in Google Colab with an NVIDIA Tesla T4. A complete environment lock, the original ChoCo commit, trained checkpoints and saved notebook outputs are not included.
 
-The dependency file is therefore an installation guide rather than an exact reconstruction of the original environment. The main music packages keep their project versions; PyTorch is not pinned because the original version is unknown. Match the PyTorch build to the intended CPU/CUDA environment. Checks run against the repository are recorded in `docs/VALIDATION.md`.
+The dependency file is therefore an installation guide rather than an exact reconstruction of the original environment. The main music packages keep their project versions; PyTorch is not pinned because the original version is unknown. Match the PyTorch build to the intended CPU/CUDA environment.
 
 ## Installation
 
@@ -67,7 +67,7 @@ Use the same artifact root throughout. Run each notebook from top to bottom and 
 | 4 | Same baseline notebook | `ACTIVE_TOP_N = 250` | `causal_lstm_tsd24_top250_unk_v3_audited/` and Top-N comparison |
 | 5 | `03_Causal_LSTM_Top200_ClassWeighted.ipynb` | Fixed to Top-200 | `causal_lstm_tsd24_top200_unk_v3_classweighted_audited/` and loss comparison |
 
-Preprocessing can reuse completed batches when its existing markers match. Top-200 and Top-250 encodings are now written to separate directories automatically. The training notebooks also recognise older generic encoding directories when their summaries match the requested vocabulary.
+Top-200 and Top-250 encodings are written to separate directories automatically. The training notebooks also recognise older generic encoding directories when their summaries match the requested vocabulary.
 
 Training preflight deliberately expects 5,022 songs and a base MIDITok vocabulary of 1,874 entries. These checks preserve the submitted experiment interface. If current upstream data or package behaviour changes the counts, inspect the generated manifests and versions before changing the guard; accepting a different corpus is a new experiment, not a reproduction of the original run.
 
@@ -93,25 +93,3 @@ Training preflight deliberately expects 5,022 songs and a base MIDITok vocabular
 | Evaluation | Stateful by song, non-overlapping windows |
 
 GPU kernels and package changes can affect exact numerical repeatability even when seeds are fixed. CPU execution is supported in the code but can be slow. Dataset and window artifacts are loaded into memory; a machine with limited RAM may need changes, which should be recorded as a new experimental configuration.
-
-## Quick verification
-
-```bash
-python scripts/verify_repository.py
-python -m unittest discover -s tests -v
-python scripts/smoke_test_model.py
-```
-
-The first command checks notebook structure, syntax and relative Markdown links with the standard library. The tests use NumPy and synthetic note data to check releases, leakage boundaries, splits, vocabulary selection and evaluation tails. The final command requires PyTorch and directly loads the model class from each training notebook to check future invariance, streaming equivalence and a finite training update. It uses randomly initialised weights, not a trained accompaniment model.
-
-These checks do not execute the full corpus or demonstrate training convergence. The GitHub workflow runs structural and synthetic-data checks, not full training or the PyTorch smoke test.
-
-## Publishing results
-
-Once all three full runs finish, inspect the reports and provenance, then run:
-
-```bash
-python scripts/collect_results.py --artifact-root /absolute/path/to/artifacts
-```
-
-This copies selected metrics/configuration fields into `results/metrics_summary.json` and writes `results/comparison.md`. It refuses partial or batch-limited runs and checks the controlled configurations and split identities. It does not copy raw scores, model weights, examples or personal absolute paths. Review the generated files and commit them explicitly.
